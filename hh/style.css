@@ -1,0 +1,181 @@
+/* Reset muy simple */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Variables de color estilo Slipknot */
+:root{
+  --bg: #000;          /* fondo negro */
+  --card: #111;        /* tarjetas gris oscuro */
+  --text: #eee;        /* texto principal */
+  --muted: #aaa;       /* texto secundario */
+  --accent: #c20b0b;   /* rojo sangre */
+}
+
+/* Tipografía y body */
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding: 20px;
+}
+
+/* Contenedor principal */
+main {
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+/* Encabezado */
+.site-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+h1, h2, h3 {
+  color: var(--accent);
+  text-shadow: 2px 2px 6px black;
+}
+
+.lead {
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* Navegación */
+.controls {
+  margin-top: 12px;
+  display:flex;
+  gap:8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.controls a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all 0.2s ease-in-out;
+}
+
+.controls a:hover {
+  background-color: var(--accent);
+  color: #fff;
+}
+
+/* Botones */
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.2s ease-in-out;
+}
+
+button:hover {
+  background: #fff;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+}
+
+/* Tarjetas */
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  margin-bottom: 14px;
+}
+
+/* Galería */
+.gallery-view {
+  display:flex;
+  justify-content:center;
+  margin-bottom:10px;
+  gap: 10px;
+}
+
+.gallery-view img {
+  max-width:100%;
+  height:auto;
+  border-radius:8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.8);
+}
+
+/* Miniaturas */
+.thumbs {
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  margin-top: 8px;
+}
+
+.thumbs img {
+  width: 120px;
+  height: 80px;
+  object-fit:cover;
+  border-radius:6px;
+  cursor:pointer;
+  opacity:0.85;
+  border:2px solid transparent;
+  transition: all 0.2s ease-in-out;
+}
+
+.thumbs img.selected,
+.thumbs img:hover {
+  border-color: var(--accent);
+  opacity:1;
+  transform: scale(1.05);
+}
+
+/* Footer */
+.site-footer {
+  text-align:center;
+  color:var(--muted);
+  margin-top: 18px;
+}
+
+/* Tema oscuro (mantener para JS si querés alternar) */
+body.dark {
+  --bg: #000;
+  --card: #111;
+  --text: #eee;
+  --muted: #bbb;
+  --accent: #ff1a1a;
+}
+
+/* Responsivo */
+@media (max-width:600px){
+  .thumbs img { width:90px; height:60px; }
+  button { padding:6px 8px; font-size:13px; }
+  .controls { gap:4px; flex-wrap: wrap; }
+}
+
+.cards .card img {
+  width: 200px;      /* ancho fijo */
+  height: 200px;     /* alto fijo */
+  object-fit: cover; /* recorta para que no se deforme */
+  border-radius: 10px; /* opcional: bordes redondeados */
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px; /* espacio entre tarjetas */
+  justify-items: center; /* centra cada tarjeta en su celda */
+}
+.thumbs img {
+  width: 320px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
